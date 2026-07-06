@@ -1,0 +1,56 @@
+name: point_pocket
+description: "Point Pocket - Ball sort puzzle game"
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.10.8
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  cupertino_icons: ^1.0.8
+  webview_flutter: ^4.10.0
+  shared_preferences: ^2.3.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+  flutter_lints: ^6.0.0
+  flutter_launcher_icons: ^0.14.1
+
+flutter_launcher_icons:
+  android: "ic_launcher"
+  ios: false
+  image_path: "assets/Icon.png"
+  min_sdk_android: 21
+  adaptive_icon_background: "#0A0420"
+  adaptive_icon_foreground: "assets/Icon.png"
+  adaptive_icon_foreground_inset: 0
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/bg1_asset.webp
+    - assets/bg2_asset.webp
+    - assets/bg3_asset.webp
+    - assets/blue_glass_sphere_asset.webp
+    - assets/cyan_glass_sphere_asset.webp
+    - assets/Game_Name.webp
+    - assets/glass_sorting_tube_asset.webp
+    - assets/glass_sorting_tube_filled_asset.webp
+    - assets/glossy_neon_glass_sphere_asset.webp
+    - assets/green_glass_sphere_asset.webp
+    - assets/Horizontal_Loading_Screen.webp
+    - assets/Icon.png
+    - assets/magenta_glass_sphere_asset.webp
+    - assets/orange_glass_sphere_asset.webp
+    - assets/purple_glass_sphere_asset.webp
+    - assets/red_glass_sphere_asset.webp
+    - assets/turquoise_glass_sphere_asset.webp
+    - assets/Vertical_Loading_Screen.webp
+    - assets/yellow_glass_sphere_asset.webp
