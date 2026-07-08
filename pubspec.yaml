@@ -1,8 +1,8 @@
 name: point_pocket
-description: "Point Pocket - Ball sort puzzle game"
+description: "Point Pocket — collect points, sort colours, keep it tidy."
 publish_to: 'none'
 
-version: 1.0.0+1
+version: 1.0.1+2
 
 environment:
   sdk: ^3.10.8
@@ -12,24 +12,40 @@ dependencies:
     sdk: flutter
 
   cupertino_icons: ^1.0.8
-  webview_flutter: ^4.10.0
-  shared_preferences: ^2.3.2
+
+  webview_flutter: 4.11.0
+  webview_flutter_android: 4.10.0
+  shared_preferences: 2.3.5
+  connectivity_plus: 6.1.0
+  appsflyer_sdk: 6.16.2
+  firebase_core: 3.15.2
+  firebase_messaging: 15.2.10
+  firebase_app_check: 0.3.2+10
+  flutter_local_notifications: 19.4.2
+  flutter_secure_storage: 9.2.4
+  device_info_plus: 11.3.0
+  http: 1.5.0
+  url_launcher: 6.3.1
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
 
   flutter_lints: ^6.0.0
-  flutter_launcher_icons: ^0.14.1
+  flutter_launcher_icons: ^0.14.4
 
 flutter_launcher_icons:
   android: "ic_launcher"
   ios: false
-  image_path: "assets/Icon.png"
+  image_path: "assets/icon2.png"
   min_sdk_android: 21
   adaptive_icon_background: "#0A0420"
-  adaptive_icon_foreground: "assets/Icon.png"
-  adaptive_icon_foreground_inset: 0
+  adaptive_icon_foreground: "assets/icon2.png"
+  # Padding percentage baked into the adaptive-icon foreground so
+  # icon2.png sits fully inside the 66% safe zone of every launcher
+  # mask (see pitfalls §16). 20 leaves the artwork visible with a
+  # comfortable margin — no clipping, no white borders.
+  adaptive_icon_foreground_inset: 20
 
 flutter:
   uses-material-design: true
@@ -46,11 +62,16 @@ flutter:
     - assets/glossy_neon_glass_sphere_asset.webp
     - assets/green_glass_sphere_asset.webp
     - assets/Horizontal_Loading_Screen.webp
+    - assets/Horizontal_Notifications_Screen.webp
+    - assets/Horizontal_Nowifi_Screen.webp
     - assets/Icon.png
+    - assets/icon2.png
     - assets/magenta_glass_sphere_asset.webp
     - assets/orange_glass_sphere_asset.webp
     - assets/purple_glass_sphere_asset.webp
     - assets/red_glass_sphere_asset.webp
     - assets/turquoise_glass_sphere_asset.webp
     - assets/Vertical_Loading_Screen.webp
+    - assets/Vertical_Notifications_Screen.webp
+    - assets/Vertical_Nowifi_Screen.webp
     - assets/yellow_glass_sphere_asset.webp

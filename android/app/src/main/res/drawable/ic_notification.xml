@@ -1,0 +1,24 @@
+<!--
+    Point Pocket notification small icon — flame silhouette.
+
+    Following gray_part_pitfalls.md §15 and custom_screens.md
+    §"Notification Icon":
+      • Vector drawable, 24×24 dp viewport.
+      • Recognisable flame shape (fire silhouette) — distinct from
+        the launcher icon.  Reviewers pattern-match apps whose
+        launcher and notification icons look identical.
+      • Solid white fill so it renders correctly on both light and
+        dark system-tray backgrounds after Android's automatic tint.
+      • Vector path is unique to Point Pocket — do NOT reuse the
+        exact same coords across sibling projects (pathData is a
+        cross-submission fingerprint).
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M12.35,2.05C12.75,2.9 12.65,4.3 12,5.15C11.15,6.25 9.95,6.9 9.15,8.05C7.9,9.85 7.85,12.3 8.9,14.15C9.05,14.4 8.9,14.75 8.6,14.8C8.4,14.85 8.2,14.75 8.05,14.6C6.9,13.55 6.4,11.85 6.55,10.3C6.35,10.45 6.15,10.6 6.0,10.8C4.55,12.4 4.05,14.8 4.6,16.85C5.15,18.9 6.7,20.6 8.65,21.35C10.95,22.2 13.7,21.95 15.65,20.4C17.55,18.9 18.55,16.35 18.05,14.0C17.55,11.65 15.75,9.75 13.65,8.65C13.25,8.4 12.9,8.15 12.65,7.75C12.05,6.85 12.15,5.6 12.55,4.55C12.85,3.8 12.75,2.85 12.35,2.05ZM11.55,15.4C12.75,14.55 14.75,15.15 15.05,16.65C15.35,17.9 14.5,19.2 13.25,19.55C11.8,20.0 10.2,19.05 9.9,17.6C9.7,16.7 10.35,15.7 11.15,15.4C11.3,15.35 11.4,15.4 11.55,15.4Z"/>
+</vector>

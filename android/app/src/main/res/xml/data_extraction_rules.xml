@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<data-extraction-rules>
+    <cloud-backup disableIfNoEncryptionCapabilities="true">
+        <!-- No app data is backed up to the cloud. -->
+    </cloud-backup>
+    <device-transfer>
+        <!-- No app data is copied during device-to-device transfer. -->
+    </device-transfer>
+</data-extraction-rules>
