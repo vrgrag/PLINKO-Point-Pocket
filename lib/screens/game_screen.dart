@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../bridge/insight.dart';
 import '../game/game_config.dart';
 import '../game/game_state.dart';
 import '../services/game_storage.dart';
@@ -28,6 +29,7 @@ class _GameScreenState extends State<GameScreen> {
   @override
   void initState() {
     super.initState();
+    Insight.screen('game');
     _init();
   }
 
@@ -43,6 +45,8 @@ class _GameScreenState extends State<GameScreen> {
       _stateOrNull = GameState.generate(_level);
       _startedAt = DateTime.now();
     });
+    Insight.tag('level', '$_level');
+    Insight.event('game_level_start');
   }
 
   Future<void> _onTubeTap(int index) async {
@@ -116,6 +120,9 @@ class _GameScreenState extends State<GameScreen> {
     if (total > storage.bestScore) {
       await storage.setBestScore(total);
     }
+
+    Insight.event('game_level_complete');
+    Insight.tag('last_level_score', '$total');
 
     if (!mounted) return;
     _showLevelCompleteDialog(total, moveBonus, timeBonus, hintPenalty);

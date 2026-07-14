@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../bridge/insight.dart';
 import '../services/game_storage.dart';
 import '../widgets/neon_button.dart';
 import 'daily_tasks_screen.dart';
@@ -22,6 +23,7 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   void initState() {
     super.initState();
+    Insight.screen('menu');
     _load();
   }
 

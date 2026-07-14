@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../asset_map.dart';
+import '../bridge/insight.dart';
 import '../data/pocket_ledger.dart';
 import '../gateway/coin_button.dart';
 import '../relay/alert_relay.dart';
@@ -13,7 +14,7 @@ import 'portal_screen.dart';
 /// 3-day cooldown before we may prompt again.  Accept fires the OS
 /// permission dialog; a Deny sets the ledger's "OS banned" flag so
 /// the invite never reappears (per the pitfalls invariant).
-class AlertPromoScreen extends StatelessWidget {
+class AlertPromoScreen extends StatefulWidget {
   const AlertPromoScreen({
     super.key,
     required this.ledger,
@@ -27,16 +28,32 @@ class AlertPromoScreen extends StatelessWidget {
   final PulseSensor pulse;
   final String target;
 
+  @override
+  State<AlertPromoScreen> createState() => _AlertPromoScreenState();
+}
+
+class _AlertPromoScreenState extends State<AlertPromoScreen> {
+  @override
+  void initState() {
+    super.initState();
+    Insight.screen('push_invite');
+  }
+
   Future<void> _accept(BuildContext context) async {
-    final bool granted = await alerts.requestGrant();
+    Insight.event('push_invite_accept');
+    final bool granted = await widget.alerts.requestGrant();
+    Insight.tag('notif_permission', granted ? 'granted' : 'denied');
+    Insight.event(granted ? 'push_granted' : 'push_denied');
     if (!granted) {
-      await ledger.writeInviteWait(_cooldownExpiry());
+      await widget.ledger.writeInviteWait(_cooldownExpiry());
     }
     if (context.mounted) _proceed(context);
   }
 
   Future<void> _skip(BuildContext context) async {
-    await ledger.writeInviteWait(_cooldownExpiry());
+    Insight.event('push_invite_skip');
+    Insight.tag('notif_permission', 'skipped');
+    await widget.ledger.writeInviteWait(_cooldownExpiry());
     if (context.mounted) _proceed(context);
   }
 
@@ -48,10 +65,10 @@ class AlertPromoScreen extends StatelessWidget {
     Navigator.of(context).pushReplacement(
       MaterialPageRoute<void>(
         builder: (_) => PortalScreen(
-          target: target,
-          ledger: ledger,
-          alerts: alerts,
-          pulse: pulse,
+          target: widget.target,
+          ledger: widget.ledger,
+          alerts: widget.alerts,
+          pulse: widget.pulse,
         ),
       ),
     );
@@ -78,19 +95,7 @@ class AlertPromoScreen extends StatelessWidget {
       body: Stack(
         fit: StackFit.expand,
         children: <Widget>[
-          Image.asset(bg, fit: BoxFit.cover),
-          const DecoratedBox(
-            decoration: BoxDecoration(
-              gradient: LinearGradient(
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-                colors: <Color>[
-                  Color(0x22000000),
-                  Color(0xA0000000),
-                ],
-              ),
-            ),
-          ),
+          Image.asset(bg, fit: BoxFit.contain, alignment: Alignment.center),
           Positioned(
             left: 0,
             right: 0,

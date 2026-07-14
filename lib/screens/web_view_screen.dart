@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
+import '../bridge/insight.dart';
+
 class WebViewScreen extends StatefulWidget {
   const WebViewScreen({super.key, required this.title, required this.url});
 
@@ -19,9 +21,14 @@ class _WebViewScreenState extends State<WebViewScreen> {
   @override
   void initState() {
     super.initState();
+    // Static in-app browser (Privacy / Support) — distinct from the
+    // main `web` funnel screen. Tagged so replays never confuse the
+    // two in the dashboard.
+    Insight.screen('web_static');
+    Insight.tag('web_static_title', widget.title);
     _controller = WebViewController()
       ..setJavaScriptMode(JavaScriptMode.unrestricted)
-      ..setBackgroundColor(const Color(0xFF0A0420))
+      ..setBackgroundColor(Colors.white)
       ..setNavigationDelegate(
         NavigationDelegate(
           onPageStarted: (_) {
@@ -52,7 +59,7 @@ class _WebViewScreenState extends State<WebViewScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFF0A0420),
+      backgroundColor: Colors.white,
       appBar: AppBar(
         backgroundColor: const Color(0xFF11062E),
         foregroundColor: Colors.white,
@@ -70,20 +77,20 @@ class _WebViewScreenState extends State<WebViewScreen> {
                   children: <Widget>[
                     const Icon(
                       Icons.wifi_off_rounded,
-                      color: Colors.white70,
+                      color: Colors.black54,
                       size: 56,
                     ),
                     const SizedBox(height: 12),
                     const Text(
                       'No internet connection.',
                       textAlign: TextAlign.center,
-                      style: TextStyle(color: Colors.white, fontSize: 16),
+                      style: TextStyle(color: Colors.black87, fontSize: 16),
                     ),
                     const SizedBox(height: 6),
                     const Text(
                       'This page needs internet to load.',
                       textAlign: TextAlign.center,
-                      style: TextStyle(color: Colors.white54, fontSize: 13),
+                      style: TextStyle(color: Colors.black45, fontSize: 13),
                     ),
                     const SizedBox(height: 18),
                     ElevatedButton.icon(

@@ -1,9 +1,11 @@
+import 'package:clarity_flutter/clarity_flutter.dart';
 import 'package:firebase_app_check/firebase_app_check.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import 'bridge/insight.dart';
 import 'data/pocket_ledger.dart';
 import 'pocket_app.dart';
 import 'relay/alert_relay.dart';
@@ -68,11 +70,14 @@ Future<void> main() async {
   final SignalDispatch dispatch = SignalDispatch(ledger);
   final AlertRelay alerts = AlertRelay(ledger);
 
-  runApp(PocketRoot(
-    ledger: ledger,
-    pulse: pulse,
-    trace: trace,
-    dispatch: dispatch,
-    alerts: alerts,
+  runApp(ClarityWidget(
+    clarityConfig: Insight.config,
+    app: PocketRoot(
+      ledger: ledger,
+      pulse: pulse,
+      trace: trace,
+      dispatch: dispatch,
+      alerts: alerts,
+    ),
   ));
 }

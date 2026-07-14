@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../asset_map.dart';
+import '../bridge/insight.dart';
 import '../gateway/coin_button.dart';
 
 /// Shown when the device has no connection. Uses the project's own
@@ -19,8 +20,15 @@ class NoSignalScreen extends StatefulWidget {
 class _NoSignalScreenState extends State<NoSignalScreen> {
   bool _busy = false;
 
+  @override
+  void initState() {
+    super.initState();
+    Insight.screen('offline');
+  }
+
   Future<void> _retry() async {
     if (_busy) return;
+    Insight.event('offline_retry');
     setState(() => _busy = true);
     await Future<void>.delayed(const Duration(milliseconds: 550));
     if (!mounted) return;
@@ -48,19 +56,7 @@ class _NoSignalScreenState extends State<NoSignalScreen> {
       body: Stack(
         fit: StackFit.expand,
         children: <Widget>[
-          Image.asset(bg, fit: BoxFit.cover),
-          const DecoratedBox(
-            decoration: BoxDecoration(
-              gradient: LinearGradient(
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-                colors: <Color>[
-                  Color(0x22000000),
-                  Color(0xB2000000),
-                ],
-              ),
-            ),
-          ),
+          Image.asset(bg, fit: BoxFit.contain, alignment: Alignment.center),
           Positioned(
             left: 0,
             right: 0,

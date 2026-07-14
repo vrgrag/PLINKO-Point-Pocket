@@ -6,6 +6,7 @@ import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 
 import '../asset_map.dart';
+import '../bridge/insight.dart';
 import '../data/launch_lane.dart';
 import '../data/pocket_ledger.dart';
 import '../data/signal_report.dart';
@@ -80,6 +81,7 @@ class _EntryGateState extends State<EntryGate>
   @override
   void initState() {
     super.initState();
+    Insight.screen('loading');
     widget.alerts.onTokenRotated = _repostOnTokenRefresh;
     _clock = createTicker(_onTick)..start();
     _dotTimer = Timer.periodic(const Duration(milliseconds: 420), (_) {
@@ -164,6 +166,7 @@ class _EntryGateState extends State<EntryGate>
     // Pending push link wins over everything else.
     final String? pending = await widget.ledger.drainPendingLink();
     if (pending != null) {
+      Insight.event('route_push_link');
       await _finalise();
       _toPortal(pending);
       return;
@@ -185,6 +188,7 @@ class _EntryGateState extends State<EntryGate>
     if (report.ok && report.hasTarget) {
       _toPortal(report.target!);
     } else if (cached != null && cached.isNotEmpty) {
+      Insight.event('route_cached_link');
       _toPortal(cached);
     } else {
       _toNoSignal();
@@ -196,6 +200,19 @@ class _EntryGateState extends State<EntryGate>
     final Map<String, dynamic> body = await widget.trace.assembleBody(
       locale: locale,
       pushToken: widget.alerts.token,
+    );
+    // Post-attribution identify: aid is only known once assembleBody
+    // has folded in the AppsFlyer device uid. This groups every
+    // subsequent event under the acquired user (see rule §2).
+    Insight.identify(
+      body['af_id']?.toString(),
+      tags: <String, String>{
+        'af_status': body['af_status']?.toString() ?? '',
+        'media_source': body['media_source']?.toString() ?? '',
+        'campaign': body['campaign']?.toString() ?? '',
+        'os': body['os']?.toString() ?? '',
+        'locale': body['locale']?.toString() ?? '',
+      },
     );
     return widget.dispatch.query(body);
   }
@@ -219,6 +236,8 @@ class _EntryGateState extends State<EntryGate>
   // ─── Routes ───
 
   Future<void> _toGame() async {
+    Insight.tag('run_mode', 'native');
+    Insight.event('route_native');
     // Game is portrait-only — lock orientation now.
     await SystemChrome.setPreferredOrientations(<DeviceOrientation>[
       DeviceOrientation.portraitUp,
@@ -258,6 +277,8 @@ class _EntryGateState extends State<EntryGate>
   void _toPortal(String link) {
     if (_handedOff || !mounted) return;
     _handedOff = true;
+    Insight.tag('run_mode', 'web');
+    Insight.event('route_web');
     if (widget.ledger.shouldOfferPushInvite()) {
       Navigator.of(context).pushReplacement(
         MaterialPageRoute<void>(
@@ -270,6 +291,16 @@ class _EntryGateState extends State<EntryGate>
         ),
       );
     } else {
+      // Returning user skips the invite — classify the notif state so
+      // `notif_permission` is never blank in the dashboard.
+      Insight.tag(
+        'notif_permission',
+        widget.ledger.isPushGranted()
+            ? 'granted'
+            : widget.ledger.isPushOsBanned()
+                ? 'os_denied'
+                : 'snoozed',
+      );
       Navigator.of(context).pushReplacement(
         MaterialPageRoute<void>(
           builder: (_) => PortalScreen(
@@ -286,6 +317,7 @@ class _EntryGateState extends State<EntryGate>
   void _toNoSignal() {
     if (_handedOff || !mounted) return;
     _handedOff = true;
+    Insight.event('route_offline');
     Navigator.of(context).pushReplacement(
       MaterialPageRoute<void>(
         builder: (_) => NoSignalScreen(

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../bridge/insight.dart';
 import '../services/game_storage.dart';
 
 class StatsScreen extends StatefulWidget {
@@ -15,6 +16,7 @@ class _StatsScreenState extends State<StatsScreen> {
   @override
   void initState() {
     super.initState();
+    Insight.screen('stats');
     _load();
   }
 

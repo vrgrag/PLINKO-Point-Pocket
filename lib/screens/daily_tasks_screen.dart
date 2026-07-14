@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../bridge/insight.dart';
 import '../services/game_storage.dart';
 
 class DailyTask {
@@ -76,6 +77,7 @@ class _DailyTasksScreenState extends State<DailyTasksScreen> {
   @override
   void initState() {
     super.initState();
+    Insight.screen('levels');
     _load();
   }
 
